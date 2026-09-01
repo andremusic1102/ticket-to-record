@@ -20,10 +20,14 @@ make run
 ```
 
 ```bash
-# Against a real model
-export GEMINI_API_KEY=...
+# Against a real model. The key lives in the vault and nowhere else — there is no
+# .env here on purpose, so pull it into the environment for the length of the shell:
+eval "$(python3 ~/github/claude-config/scripts/identity.py --export)"
 uv run ttr extract --provider gemini --output runs/first.jsonl
 ```
+
+`Settings` stays environment-driven (see `src/ticket_to_record/config.py`), so the
+same command works in CI or a container with the key supplied any other way.
 
 ## What it does
 
